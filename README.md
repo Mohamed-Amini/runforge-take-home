@@ -1,0 +1,34 @@
+# Runforge
+
+Runforge is a React dashboard for browsing and inspecting AI agent runs. The local mock service returns six runs after a short delay. Search matches run names and repositories, and can be combined with any status filter.
+
+## Run locally
+
+Install Bun 1.3.14 and Node.js 24.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open the localhost URL printed by Vite. To check a production build, run `bun run build` and then `bun run preview`.
+
+## Tests
+
+```sh
+bunx playwright install chromium
+bun run test
+```
+
+The browser tests cover status filtering, name and repository search, combined filters and reset, keyboard access to details and return focus, an error followed by Retry, and the 360 px layout.
+
+To try the error flow manually, add `?simulate=error` to the development URL. The first request will fail. Select **Retry** to load the six runs. The production dashboard uses the normal successful mock path.
+
+## Project structure
+
+- `src/runs/run.ts` defines the run model and filtering.
+- `src/runs/mock-runs.ts` contains the local data and Promise-based loader.
+- `src/runs/RunsPage.tsx` owns the request, filters, and selected run.
+- `src/runs/RunFilters.tsx`, `RunList.tsx`, and `RunDetails.tsx` handle controls, list rendering, and details.
+- Component CSS Modules and `src/app.css` provide the responsive layout and shared styles.
+- `tests/runs.spec.ts` verifies the primary flows in Chromium.
