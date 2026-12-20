@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { StatePanel } from "../components/StatePanel";
+import { WorkspaceNav } from "../components/WorkspaceNav";
 import { RunDetails } from "./RunDetails";
 import { RunFilters } from "./RunFilters";
 import { RunList } from "./RunList";
@@ -82,14 +83,9 @@ export function RunsPage() {
 
   return (
     <div className={pageClass}>
-      <header className={styles["runs-page__bar"]}>
-        <div className={styles["runs-page__bar-inner"]}>
-          <span className={styles["runs-page__mark"]} aria-hidden="true">⌁</span>
-          Runforge
-        </div>
-      </header>
+      <WorkspaceNav onFindRun={() => searchInputRef.current?.focus()} />
       <main ref={mainRef} className={styles["runs-page__main"]}>
-        <h1 ref={headingRef} tabIndex={-1} className={styles["runs-page__title"]}>Runs</h1>
+        <h1 id="overview" ref={headingRef} tabIndex={-1} className={styles["runs-page__title"]}>Runs</h1>
         <RunFilters
           query={query}
           status={status}
@@ -100,23 +96,25 @@ export function RunsPage() {
         <p role="status" className={styles["runs-page__announcement"]}>
           {request.kind === "loading" ? "Loading agent runs." : request.kind === "ready" ? resultAnnouncement : ""}
         </p>
-        {request.kind === "loading" && <StatePanel kind="loading" message="Loading runs…" />}
-        {request.kind === "error" && (
-          <StatePanel kind="error" message="Couldn’t load runs." actionLabel="Retry" onAction={retry} />
-        )}
-        {request.kind === "ready" && (
-          <>
-            <p className={styles["runs-page__count"]}>{countText}</p>
-            {count > 0 ? <RunList runs={visibleRuns} selectedId={selectedId} onOpenRun={setSelectedId} /> : (
-              <StatePanel
-                kind="empty"
-                message="No runs match your search and filters."
-                actionLabel="Clear filters"
-                onAction={clearFilters}
-              />
-            )}
-          </>
-        )}
+        <section id="run-history" aria-label="Run history" tabIndex={-1}>
+          {request.kind === "loading" && <StatePanel kind="loading" message="Loading runs…" />}
+          {request.kind === "error" && (
+            <StatePanel kind="error" message="Couldn’t load runs." actionLabel="Retry" onAction={retry} />
+          )}
+          {request.kind === "ready" && (
+            <>
+              <p className={styles["runs-page__count"]}>{countText}</p>
+              {count > 0 ? <RunList runs={visibleRuns} selectedId={selectedId} onOpenRun={setSelectedId} /> : (
+                <StatePanel
+                  kind="empty"
+                  message="No runs match your search and filters."
+                  actionLabel="Clear filters"
+                  onAction={clearFilters}
+                />
+              )}
+            </>
+          )}
+        </section>
       </main>
       {selectedRun && <RunDetails run={selectedRun} onClose={closeDetails} />}
     </div>
