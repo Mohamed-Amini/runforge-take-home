@@ -1,7 +1,12 @@
 import type { Run } from "./run";
 import { formatCreatedAt, formatDuration, statusLabels } from "./run-display";
 
-export function RunList({ runs }: { runs: readonly Run[] }) {
+interface RunListProps {
+  runs: readonly Run[];
+  onOpenRun: (id: string) => void;
+}
+
+export function RunList({ runs, onOpenRun }: RunListProps) {
   return (
     <table aria-label="Agent runs">
       <thead>
@@ -16,7 +21,14 @@ export function RunList({ runs }: { runs: readonly Run[] }) {
       <tbody>
         {runs.map((run) => (
           <tr key={run.id}>
-            <th scope="row">{run.name}</th>
+            <th scope="row">
+              <button type="button" onClick={(event) => {
+                event.currentTarget.focus();
+                onOpenRun(run.id);
+              }}>
+                {run.name}
+              </button>
+            </th>
             <td>
               <div>{run.repository}</div>
               <code>{run.branch}</code>
