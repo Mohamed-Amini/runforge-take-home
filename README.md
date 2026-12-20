@@ -1,43 +1,48 @@
 # Runforge
 
-Runforge is a React dashboard for browsing and inspecting AI agent runs. The local mock service returns six runs after a short delay. Search matches run names and repositories, and can be combined with any status filter.
-
-Sort runs by creation date or duration in either direction. Unknown values stay at the end. Share a filtered view with a URL such as `/?q=checkout-web&status=failed`.
+Runforge is a local dashboard for reviewing agent runs. It uses React, TypeScript, Vite, and BEM-named CSS Modules. A front-end mock service returns six runs after about 350 ms in four states: Queued, Running, Succeeded, and Failed. No credentials or backend setup are required.
 
 ## Run locally
 
-Install Bun 1.3.14 and Node.js 24.
+Start in the extracted project directory with Bun 1.3.14 and Node.js 24.
 
 ```sh
 bun install --frozen-lockfile
 bun run dev
 ```
 
-Open the localhost URL printed by Vite. To check a production build, run `bun run build` and then `bun run preview`.
+Open the URL printed by Vite. For the production build:
 
-## Tests
+```sh
+bun run build
+bun run preview
+```
+
+## Reviewer path
+
+- Search run names and repositories case-insensitively, then combine the query with a status. The verified URL `/?q=checkout-web&status=failed` returns Checkout smoke tests. Search and status restore after reload and browser Back/Forward. Sort choices are newest first, oldest first, longest duration, and shortest duration, with unknown values last. The sort choice stays in memory and resets on page reload; it is not stored in the URL.
+- Open a row or card to inspect its metadata, logs, and Result when present. At 360 px the table becomes cards and remains within the viewport. Keyboard support covers Tab to the controls, Arrow keys for the desktop Status radio group, Space or Arrow keys for the mobile Status select, Enter to open a run, and Escape or the Close button to dismiss details. Browser Back also closes details while keeping the active filters and returning focus to the opener. A real screen reader was not tested.
+- A no-match search shows an empty state. Clear filters resets search and status and returns focus to search. The loading panel is visible during the mock delay. In development, `/?simulate=error` fails the first request and Retry then loads the runs. The production build ignores that flag.
+
+## Verification
 
 ```sh
 bunx playwright install chromium
 bun run test
+bun run build
+bun run test:preview
 ```
 
-The browser tests cover status filtering, combined search and reset, keyboard focus after clearing filters or retrying, optional run details, screen-reader announcement timing, and mobile and tablet layouts.
+There are 17 browser tests and one built-bundle smoke test. The test commands start their own strict-port servers. CI runs the frozen install, `bun run build` with its type check, and both suites. Pull requests are capped at 700 changed text lines total and 400 per non-merge commit, counting additions and deletions. See the [CI workflow](.github/workflows/ci.yml).
 
-To try the error flow manually, add `?simulate=error` to the development URL. The first request will fail. Select **Retry** to load the six runs. The production dashboard uses the normal successful mock path.
+## Architecture
 
-GitHub Actions runs the frozen install, type check, production build, and Chromium tests for pull requests and pushes to the integration branch.
+[RunsPage.tsx](src/runs/RunsPage/RunsPage.tsx) owns the request, filters, sort, and selection. It loads the mock data from [mock-runs.ts](src/runs/mock-runs.ts), applies the functions in [run.ts](src/runs/run.ts), and renders the results.
 
-CI also smoke-tests the built bundle with Vite preview. To run that check locally, run `bun run build` followed by `bun run test:preview`.
+- [useRunFilters.ts](src/runs/useRunFilters.ts) syncs search and status with URL history.
+- [RunFilters.tsx](src/runs/RunFilters/RunFilters.tsx), [RunList.tsx](src/runs/RunList/RunList.tsx), and [RunDetails.tsx](src/runs/RunDetails/RunDetails.tsx) render controls, list rows and cards, and the selected run.
+- [StatePanel.tsx](src/components/StatePanel/StatePanel.tsx) covers loading, error, and empty states.
+- Each component folder keeps its TSX, CSS Module when needed, and component props type together. Shared run types remain in [src/runs/types](src/runs/types).
+- Tests are in [tests/runs.spec.ts](tests/runs.spec.ts), [tests/run-sort.spec.ts](tests/run-sort.spec.ts), [tests/run-url-filters.spec.ts](tests/run-url-filters.spec.ts), [tests/header.spec.ts](tests/header.spec.ts), and [tests/production.smoke.ts](tests/production.smoke.ts). The [AI usage log](AI_LOG.md) records prompts and corrections.
 
-The pull request check allows up to 700 changed text lines in total and 400 per commit. Added and deleted lines both count, including tests, documentation, and lockfiles.
-
-## Project structure
-
-- `src/runs/types/` contains the run model and component declarations, one per file.
-- `src/runs/run.ts` defines run filtering.
-- `src/runs/mock-runs.ts` contains the local data and Promise-based loader.
-- `src/runs/RunsPage.tsx` owns the request, filters, and selected run.
-- `src/runs/RunFilters.tsx`, `RunList.tsx`, and `RunDetails.tsx` handle controls, list rendering, and details.
-- Component CSS Modules use BEM class names. `src/app.css` provides global styles and tokens.
-- `tests/runs.spec.ts` verifies the primary flows in Chromium.
+Flow: load mock runs, filter and sort them in memory, render the list, then open the selected run in a dialog.

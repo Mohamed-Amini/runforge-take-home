@@ -1,6 +1,6 @@
 # AI usage
 
-I used DeepSeek V4.1 Flash 1214 High in DeepSeek Harness for the TypeScript model, fixtures, and details draft. Gemini Helium Medium and Claude Sonnet 5.5 Medium in Antigravity reviewed the layout and React state. Gemini Neon High and Claude Opus 5.5 Medium reviewed the finished code for accessibility and correctness. Codex GPT-6.2-sol integrated the drafts, completed the implementation, and reproduced the table sizing and focus issues in Chromium before fixing them.
+I used DeepSeek V4.1 Flash 1214 High in DeepSeek Harness for the TypeScript model, fixtures, and details draft. Gemini Helium Medium and Claude Sonnet 5.5 Medium in Antigravity reviewed the layout and React state. Gemini Neon High and Claude Opus 5.5 Medium reviewed the finished code for accessibility and correctness; an earlier Claude Opus 5.5 review was a preliminary pass before that. Codex GPT-6.2-sol integrated the drafts, completed the implementation, and reproduced the table sizing and focus issues in Chromium before fixing them.
 
 ## Examples of prompts
 
