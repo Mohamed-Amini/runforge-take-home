@@ -5,6 +5,7 @@ import { RunFilters } from "./RunFilters";
 import { RunList } from "./RunList";
 import { loadRuns } from "./mock-runs";
 import { filterRuns } from "./run";
+import { statusLabels } from "./run-display";
 import type { RequestState } from "./types/request-state.type";
 import type { StatusFilter } from "./types/status-filter.type";
 import styles from "./RunsPage.module.css";
@@ -16,6 +17,7 @@ export function RunsPage() {
   const [status, setStatus] = useState<StatusFilter>("all");
   const [selectedId, setSelectedId] = useState<string>();
   const [resultAnnouncement, setResultAnnouncement] = useState("");
+  const mainRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const simulateError =
@@ -42,12 +44,16 @@ export function RunsPage() {
   const selectedRun = request.kind === "ready" ? request.runs.find((run) => run.id === selectedId) : undefined;
   const count = visibleRuns.length;
   const countText = request.kind === "ready" ? `${count} of ${request.runs.length} runs` : "";
+  const searchTerm = query.trim();
+  const statusContext = status === "all" ? "" : ` Status filter: ${statusLabels[status]}.`;
+  const searchContext = searchTerm ? ` Search: ${searchTerm}.` : "";
+  const nextAnnouncement = countText && `Showing ${countText}.${statusContext}${searchContext}`;
 
   useEffect(() => {
-    if (!countText) return;
-    const timer = window.setTimeout(() => setResultAnnouncement(`Showing ${countText}.`), 250);
+    if (!nextAnnouncement) return;
+    const timer = window.setTimeout(() => setResultAnnouncement(nextAnnouncement), 250);
     return () => window.clearTimeout(timer);
-  }, [countText, query]);
+  }, [nextAnnouncement]);
 
   const pageClass = selectedRun
     ? `${styles["runs-page"]} ${styles["runs-page--details-open"]}`
@@ -65,6 +71,15 @@ export function RunsPage() {
     searchInputRef.current?.focus();
   }
 
+  function closeDetails() {
+    setSelectedId(undefined);
+    const openers = mainRef.current?.querySelectorAll<HTMLButtonElement>("button[data-run-opener]");
+    const visibleOpener = Array.from(openers ?? []).find(
+      (button) => button.dataset.runOpener === selectedId && button.getClientRects().length > 0,
+    );
+    (visibleOpener ?? headingRef.current)?.focus();
+  }
+
   return (
     <div className={pageClass}>
       <header className={styles["runs-page__bar"]}>
@@ -73,7 +88,7 @@ export function RunsPage() {
           Runforge
         </div>
       </header>
-      <main className={styles["runs-page__main"]}>
+      <main ref={mainRef} className={styles["runs-page__main"]}>
         <h1 ref={headingRef} tabIndex={-1} className={styles["runs-page__title"]}>Runs</h1>
         <RunFilters
           query={query}
@@ -103,7 +118,7 @@ export function RunsPage() {
           </>
         )}
       </main>
-      {selectedRun && <RunDetails run={selectedRun} onClose={() => setSelectedId(undefined)} />}
+      {selectedRun && <RunDetails run={selectedRun} onClose={closeDetails} />}
     </div>
   );
 }

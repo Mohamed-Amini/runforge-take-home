@@ -77,6 +77,29 @@ test("shows loading, handles a mock failure, and retries", async ({ page }) => {
   await expect(page.getByRole("alert")).toBeHidden();
 });
 
+test("returns dialog focus to the visible run opener across the layout breakpoint", async ({ page }) => {
+  await page.goto("/");
+  const tableOpener = page.getByRole("table", { name: "Agent runs" })
+    .getByRole("button", { name: "Open Release readiness" });
+  const cardOpener = page.getByRole("list", { name: "Agent runs" })
+    .getByRole("button", { name: "Open Release readiness" });
+  const details = page.getByRole("dialog", { name: "Release readiness" });
+
+  await tableOpener.press("Enter");
+  await expect(details).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.keyboard.press("Escape");
+  await expect(details).toBeHidden();
+  await expect(cardOpener).toBeFocused();
+
+  await cardOpener.press("Enter");
+  await expect(details).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await details.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(details).toBeHidden();
+  await expect(tableOpener).toBeFocused();
+});
+
 test("keeps the 360 px layout within the viewport, including long repositories and logs", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
@@ -174,5 +197,28 @@ test("updates search immediately and announces only the settled count", async ({
   await expect(page.getByText("1 of 6 runs", { exact: true })).toBeVisible();
   await expect(status).toHaveText("Showing 6 of 6 runs.");
   await page.clock.runFor(250);
-  await expect(status).toHaveText("Showing 1 of 6 runs.");
+  await expect(status).toHaveText("Showing 1 of 6 runs. Search: documentation link check.");
+
+  await search.fill("release readiness");
+  await expect(page.getByText("1 of 6 runs", { exact: true })).toBeVisible();
+  await page.clock.runFor(250);
+  await expect(status).toHaveText("Showing 1 of 6 runs. Search: release readiness.");
+});
+
+test("announces a new status filter even when the result count is unchanged", async ({ page }) => {
+  await page.goto("/");
+  const announcement = page.getByRole("status");
+  await expect(announcement).toHaveText("Showing 6 of 6 runs.");
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
+
+  await page.getByRole("radio", { name: "Failed" }).press("Space");
+  await expect(page.getByText("1 of 6 runs", { exact: true })).toBeVisible();
+  await page.clock.runFor(250);
+  await expect(announcement).toHaveText("Showing 1 of 6 runs. Status filter: Failed.");
+
+  await page.getByRole("radio", { name: "Queued" }).press("Space");
+  await expect(page.getByText("1 of 6 runs", { exact: true })).toBeVisible();
+  await page.clock.runFor(250);
+  await expect(announcement).toHaveText("Showing 1 of 6 runs. Status filter: Queued.");
 });
