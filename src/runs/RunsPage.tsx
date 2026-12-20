@@ -107,7 +107,7 @@ export function RunsPage() {
           {request.kind === "ready" && (
             <>
               <p className={styles["runs-page__count"]}>{countText}</p>
-              {count > 0 ? <RunList runs={visibleRuns} selectedId={selectedId} onOpenRun={setSelectedId} /> : (
+              {count > 0 ? <RunList runs={visibleRuns} sort={sort} selectedId={selectedId} onOpenRun={setSelectedId} /> : (
                 <StatePanel
                   kind="empty"
                   message="No runs match your search and filters."

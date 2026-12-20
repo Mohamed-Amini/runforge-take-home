@@ -4,6 +4,8 @@ test("sorts runs by date and duration in both directions", async ({ page }) => {
   await page.goto("/");
   const rows = page.getByRole("table", { name: "Agent runs" }).getByRole("button", { name: /^Open / });
   const sort = page.getByRole("combobox", { name: "Sort by" });
+  const createdColumn = page.getByRole("columnheader", { name: "Created" });
+  const durationColumn = page.getByRole("columnheader", { name: "Duration" });
   const newestFirst = [
     "Release readiness",
     "Integration test suite",
@@ -14,6 +16,7 @@ test("sorts runs by date and duration in both directions", async ({ page }) => {
   ];
 
   await expect(sort).toHaveValue("date-desc");
+  await expect(createdColumn).toHaveAttribute("aria-sort", "descending");
   await expect(rows).toHaveText(newestFirst);
   await sort.selectOption("date-asc");
   await expect(rows).toHaveText([...newestFirst].reverse());
@@ -28,6 +31,8 @@ test("sorts runs by date and duration in both directions", async ({ page }) => {
     "Integration test suite",
   ]);
   await sort.selectOption("duration-asc");
+  await expect(durationColumn).toHaveAttribute("aria-sort", "ascending");
+  await expect(createdColumn).not.toHaveAttribute("aria-sort");
   await expect(rows).toHaveText([
     "Documentation link check",
     "Legacy CSV export",
