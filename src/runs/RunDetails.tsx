@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
+import { RunTimestamp } from "./RunTimestamp";
 import { StatusBadge } from "./StatusBadge";
-import { formatCreatedAt, formatDuration } from "./run-display";
+import { formatDuration } from "./run-display";
 import type { RunDetailsProps } from "./types/run-details-props.interface";
 import styles from "./RunDetails.module.css";
 
@@ -8,6 +9,8 @@ export function RunDetails({ run, onClose }: RunDetailsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const logsId = useId();
+  const logs = run.logs.join("\n");
+  const result = run.result?.trim();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -47,7 +50,7 @@ export function RunDetails({ run, onClose }: RunDetailsProps) {
         <div className={styles["run-details__field"]}>
           <dt className={styles["run-details__term"]}>Created</dt>
           <dd className={styles["run-details__value"]}>
-            <time dateTime={run.createdAt}>{formatCreatedAt(run.createdAt)}</time>
+            <RunTimestamp createdAt={run.createdAt} />
           </dd>
         </div>
         {run.durationSeconds !== undefined && (
@@ -60,14 +63,16 @@ export function RunDetails({ run, onClose }: RunDetailsProps) {
 
       <section className={styles["run-details__section"]}>
         <h3 id={logsId} className={styles["run-details__section-title"]}>Logs</h3>
-        <pre className={styles["run-details__logs"]} tabIndex={0} role="region" aria-labelledby={logsId}>
-          {run.logs.join("\n")}
-        </pre>
+        {logs.trim() ? (
+          <pre className={styles["run-details__logs"]} tabIndex={0} role="region" aria-labelledby={logsId}>
+            {logs}
+          </pre>
+        ) : <p className={styles["run-details__body-text"]}>No logs available.</p>}
       </section>
-      {run.result !== undefined && (
+      {result && (
         <section className={styles["run-details__section"]}>
           <h3 className={styles["run-details__section-title"]}>Result</h3>
-          <p className={styles["run-details__result"]}>{run.result}</p>
+          <p className={styles["run-details__body-text"]}>{result}</p>
         </section>
       )}
     </dialog>

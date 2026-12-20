@@ -15,6 +15,7 @@ const filterOptions = [
 export function RunFilters({
   query,
   status,
+  searchInputRef,
   onQueryChange,
   onStatusChange,
 }: RunFiltersProps) {
@@ -27,6 +28,7 @@ export function RunFilters({
       <div className={styles["run-filters__search-group"]}>
         <label className={styles["run-filters__label"]} htmlFor={searchId}>Search runs</label>
         <input
+          ref={searchInputRef}
           className={styles["run-filters__search"]}
           id={searchId}
           type="search"

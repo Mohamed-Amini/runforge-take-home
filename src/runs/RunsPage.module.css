@@ -54,6 +54,15 @@
   font-size: 0.83rem;
 }
 
+.runs-page__announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .runs-page__state {
   display: grid;
   min-height: 11rem;
