@@ -27,10 +27,9 @@
 }
 
 .table thead th:nth-child(1) { width: 25%; }
-.table thead th:nth-child(2) { width: 31%; }
-.table thead th:nth-child(3) { width: 15%; }
-.table thead th:nth-child(4) { width: 18%; }
-.table thead th:nth-child(5) { width: 11%; }
+.table thead th:nth-child(3) { width: 8.5rem; }
+.table thead th:nth-child(4) { width: 10rem; }
+.table thead th:nth-child(5) { width: 6rem; }
 
 .table tbody tr {
   border-block-start: 1px solid var(--border);
