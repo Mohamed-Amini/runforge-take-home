@@ -9,6 +9,7 @@
     "build": "bun run typecheck && vite build",
     "preview": "vite preview",
     "test": "playwright test",
+    "test:preview": "playwright test --config playwright.preview.config.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
