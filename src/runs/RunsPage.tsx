@@ -4,13 +4,9 @@ import { RunFilters } from "./RunFilters";
 import { RunList } from "./RunList";
 import { loadRuns } from "./mock-runs";
 import { filterRuns } from "./run";
-import type { Run, StatusFilter } from "./run";
+import type { RequestState } from "./types/request-state.type";
+import type { StatusFilter } from "./types/status-filter.type";
 import styles from "./RunsPage.module.css";
-
-type RequestState =
-  | { kind: "loading" }
-  | { kind: "ready"; runs: readonly Run[] }
-  | { kind: "error" };
 
 export function RunsPage() {
   const [request, setRequest] = useState<RequestState>({ kind: "loading" });

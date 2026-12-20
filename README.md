@@ -26,7 +26,8 @@ To try the error flow manually, add `?simulate=error` to the development URL. Th
 
 ## Project structure
 
-- `src/runs/run.ts` defines the run model and filtering.
+- `src/runs/types/` contains the run model and component declarations, one per file.
+- `src/runs/run.ts` defines run filtering.
 - `src/runs/mock-runs.ts` contains the local data and Promise-based loader.
 - `src/runs/RunsPage.tsx` owns the request, filters, and selected run.
 - `src/runs/RunFilters.tsx`, `RunList.tsx`, and `RunDetails.tsx` handle controls, list rendering, and details.

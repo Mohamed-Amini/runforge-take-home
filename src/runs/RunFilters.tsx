@@ -1,6 +1,7 @@
 import { useId } from "react";
-import type { StatusFilter } from "./run";
 import { statusLabels } from "./run-display";
+import type { RunFiltersProps } from "./types/run-filters-props.interface";
+import type { StatusFilter } from "./types/status-filter.type";
 import styles from "./RunFilters.module.css";
 
 const filterOptions = [
@@ -10,13 +11,6 @@ const filterOptions = [
   ["succeeded", statusLabels.succeeded],
   ["failed", statusLabels.failed],
 ] as const satisfies ReadonlyArray<readonly [StatusFilter, string]>;
-
-interface RunFiltersProps {
-  query: string;
-  status: StatusFilter;
-  onQueryChange: (value: string) => void;
-  onStatusChange: (value: StatusFilter) => void;
-}
 
 export function RunFilters({
   query,

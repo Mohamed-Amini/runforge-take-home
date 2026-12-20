@@ -1,13 +1,7 @@
 import { StatusBadge } from "./StatusBadge";
-import type { Run } from "./run";
 import { formatCreatedAt, formatDuration } from "./run-display";
+import type { RunListProps } from "./types/run-list-props.interface";
 import styles from "./RunList.module.css";
-
-interface RunListProps {
-  runs: readonly Run[];
-  selectedId: string | undefined;
-  onOpenRun: (id: string) => void;
-}
 
 export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
   return (

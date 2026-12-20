@@ -1,4 +1,4 @@
-import type { RunStatus } from "./run";
+import type { RunStatus } from "./types/run-status.type";
 
 export const statusLabels = {
   queued: "Queued",

@@ -1,13 +1,8 @@
 import { useEffect, useId, useRef } from "react";
 import { StatusBadge } from "./StatusBadge";
-import type { Run } from "./run";
 import { formatCreatedAt, formatDuration } from "./run-display";
+import type { RunDetailsProps } from "./types/run-details-props.interface";
 import styles from "./RunDetails.module.css";
-
-interface RunDetailsProps {
-  run: Run;
-  onClose: () => void;
-}
 
 export function RunDetails({ run, onClose }: RunDetailsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);

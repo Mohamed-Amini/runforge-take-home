@@ -1,4 +1,4 @@
-import type { Run } from "./run";
+import type { Run } from "./types/run.interface";
 
 const MOCK_RUNS: readonly Run[] = [
   {
