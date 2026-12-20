@@ -2,6 +2,8 @@
 
 Runforge is a React dashboard for browsing and inspecting AI agent runs. The local mock service returns six runs after a short delay. Search matches run names and repositories, and can be combined with any status filter.
 
+Sort runs by creation date or duration in either direction. Unknown values stay at the end. Share a filtered view with a URL such as `/?q=checkout-web&status=failed`.
+
 ## Run locally
 
 Install Bun 1.3.14 and Node.js 24.

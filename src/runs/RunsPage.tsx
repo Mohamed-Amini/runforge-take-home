@@ -7,16 +7,16 @@ import { RunList } from "./RunList";
 import { loadRuns } from "./mock-runs";
 import { filterRuns, sortRuns } from "./run";
 import { statusLabels } from "./run-display";
+import { useRunFilters } from "./useRunFilters";
 import type { RequestState } from "./types/request-state.type";
 import type { RunSort } from "./types/run-sort.type";
-import type { StatusFilter } from "./types/status-filter.type";
 import styles from "./RunsPage.module.css";
 
 export function RunsPage() {
   const [request, setRequest] = useState<RequestState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const [query, setQuery] = useState("");
-  const [status, setStatus] = useState<StatusFilter>("all");
+  const { filters, updateFilters } = useRunFilters();
+  const { query, status } = filters;
   const [sort, setSort] = useState<RunSort>("date-desc");
   const [selectedId, setSelectedId] = useState<string>();
   const [resultAnnouncement, setResultAnnouncement] = useState("");
@@ -69,8 +69,7 @@ export function RunsPage() {
   }
 
   function clearFilters() {
-    setQuery("");
-    setStatus("all");
+    updateFilters({ query: "", status: "all" });
     searchInputRef.current?.focus();
   }
 
@@ -93,8 +92,8 @@ export function RunsPage() {
           status={status}
           sort={sort}
           searchInputRef={searchInputRef}
-          onQueryChange={setQuery}
-          onStatusChange={setStatus}
+          onQueryChange={(value) => updateFilters({ ...filters, query: value }, "replace")}
+          onStatusChange={(value) => updateFilters({ ...filters, status: value })}
           onSortChange={setSort}
         />
         <p role="status" className={styles["runs-page__announcement"]}>
