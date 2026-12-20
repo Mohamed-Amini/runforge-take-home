@@ -6,7 +6,8 @@
 }
 
 .run-filters__search-group,
-.run-filters__status-select {
+.run-filters__status-select,
+.run-filters__sort-group {
   display: grid;
   gap: 0.35rem;
   min-width: 0;

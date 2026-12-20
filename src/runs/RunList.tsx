@@ -12,8 +12,10 @@ const card = styles["run-list__card"];
 const selectedCard = `${card} ${styles["run-list__card--selected"]}`;
 const cardRepository = `${styles["run-list__repository"]} ${styles["run-list__repository--compact"]}`;
 
-export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
+export function RunList({ runs, sort, selectedId, onOpenRun }: RunListProps) {
   const cardDescriptionId = useId();
+  const sortByDuration = sort.startsWith("duration");
+  const sortDirection = sort.endsWith("asc") ? "ascending" : "descending";
 
   return (
     <div className={styles["run-list"]}>
@@ -24,8 +26,12 @@ export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
               <th scope="col" className={styles["run-list__heading"]}>Run</th>
               <th scope="col" className={styles["run-list__heading"]}>Repository / branch</th>
               <th scope="col" className={styles["run-list__heading"]}>Status</th>
-              <th scope="col" className={styles["run-list__heading"]}>Created</th>
-              <th scope="col" className={styles["run-list__heading"]}>Duration</th>
+              <th scope="col" className={styles["run-list__heading"]} aria-sort={sortByDuration ? undefined : sortDirection}>
+                Created
+              </th>
+              <th scope="col" className={styles["run-list__heading"]} aria-sort={sortByDuration ? sortDirection : undefined}>
+                Duration
+              </th>
             </tr>
           </thead>
           <tbody>
