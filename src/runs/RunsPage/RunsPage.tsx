@@ -23,6 +23,7 @@ export function RunsPage() {
   const mainRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const pendingFocusRunId = useRef<string | undefined>(undefined);
   const simulateError =
     import.meta.env.DEV && new URLSearchParams(location.search).get("simulate") === "error";
 
@@ -58,6 +59,30 @@ export function RunsPage() {
     return () => window.clearTimeout(timer);
   }, [nextAnnouncement]);
 
+  useEffect(() => {
+    if (selectedId === undefined) return;
+    const runId = selectedId;
+
+    function handlePopState() {
+      dismissDetails(runId);
+    }
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [selectedId]);
+
+  useEffect(() => {
+    if (selectedId !== undefined) return;
+    const runId = pendingFocusRunId.current;
+    if (runId === undefined) return;
+    pendingFocusRunId.current = undefined;
+    const openers = mainRef.current?.querySelectorAll<HTMLButtonElement>("button[data-run-opener]");
+    const visibleOpener = Array.from(openers ?? []).find(
+      (button) => button.dataset.runOpener === runId && button.getClientRects().length > 0,
+    );
+    (visibleOpener ?? headingRef.current)?.focus();
+  }, [selectedId]);
+
   const pageClass = selectedRun
     ? `${styles["runs-page"]} ${styles["runs-page--details-open"]}`
     : styles["runs-page"];
@@ -73,20 +98,34 @@ export function RunsPage() {
     searchInputRef.current?.focus();
   }
 
-  function closeDetails() {
+  function dismissDetails(runId: string) {
+    pendingFocusRunId.current = runId;
     setSelectedId(undefined);
-    const openers = mainRef.current?.querySelectorAll<HTMLButtonElement>("button[data-run-opener]");
-    const visibleOpener = Array.from(openers ?? []).find(
-      (button) => button.dataset.runOpener === selectedId && button.getClientRects().length > 0,
+  }
+
+  function closeDetails() {
+    if (selectedId === undefined) return;
+    if (window.history.state?.runDetailsId === selectedId) {
+      window.history.back();
+      return;
+    }
+    dismissDetails(selectedId);
+  }
+
+  function openDetails(runId: string) {
+    window.history.pushState(
+      { ...window.history.state, runDetailsId: runId },
+      "",
+      window.location.href,
     );
-    (visibleOpener ?? headingRef.current)?.focus();
+    setSelectedId(runId);
   }
 
   return (
     <div className={pageClass}>
       <WorkspaceHeader />
       <main ref={mainRef} className={styles["runs-page__main"]}>
-        <h1 id="overview" ref={headingRef} tabIndex={-1} className={styles["runs-page__title"]}>Runs</h1>
+        <h1 ref={headingRef} tabIndex={-1} className={styles["runs-page__title"]}>Runs</h1>
         <RunFilters
           query={query}
           status={status}
@@ -99,7 +138,7 @@ export function RunsPage() {
         <p role="status" className={styles["runs-page__announcement"]}>
           {request.kind === "loading" ? "Loading agent runs." : request.kind === "ready" ? resultAnnouncement : ""}
         </p>
-        <section id="run-history" aria-label="Run history" tabIndex={-1}>
+        <section id="run-history" aria-label="Run history">
           {request.kind === "loading" && <StatePanel kind="loading" message="Loading runs…" />}
           {request.kind === "error" && (
             <StatePanel kind="error" message="Couldn’t load runs." actionLabel="Retry" onAction={retry} />
@@ -107,7 +146,7 @@ export function RunsPage() {
           {request.kind === "ready" && (
             <>
               <p className={styles["runs-page__count"]}>{countText}</p>
-              {count > 0 ? <RunList runs={visibleRuns} sort={sort} selectedId={selectedId} onOpenRun={setSelectedId} /> : (
+              {count > 0 ? <RunList runs={visibleRuns} sort={sort} selectedId={selectedId} onOpenRun={openDetails} /> : (
                 <StatePanel
                   kind="empty"
                   message="No runs match your search and filters."
