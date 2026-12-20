@@ -73,7 +73,7 @@ export function RunsPage() {
         {request.kind === "ready" && (
           <>
             <p role="status" className={styles.count}>{count} of {request.runs.length} runs</p>
-            {count > 0 ? <RunList runs={visibleRuns} onOpenRun={setSelectedId} /> : (
+            {count > 0 ? <RunList runs={visibleRuns} selectedId={selectedId} onOpenRun={setSelectedId} /> : (
               <div className={styles.state}>
                 <p>No runs match your search and filters.</p>
                 <button type="button" className={styles.action} onClick={() => {
