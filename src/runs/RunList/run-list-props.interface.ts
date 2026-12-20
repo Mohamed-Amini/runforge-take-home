@@ -1,5 +1,5 @@
-import type { Run } from "./run.interface";
-import type { RunSort } from "./run-sort.type";
+import type { Run } from "../types/run.interface";
+import type { RunSort } from "../types/run-sort.type";
 
 export interface RunListProps {
   runs: readonly Run[];

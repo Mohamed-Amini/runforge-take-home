@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef } from "react";
-import { RunTimestamp } from "./RunTimestamp";
-import { StatusBadge } from "./StatusBadge";
-import { formatDuration } from "./run-display";
-import type { RunDetailsProps } from "./types/run-details-props.interface";
+import { RunTimestamp } from "../RunTimestamp/RunTimestamp";
+import { StatusBadge } from "../StatusBadge/StatusBadge";
+import { formatDuration } from "../run-display";
+import type { RunDetailsProps } from "./run-details-props.interface";
 import styles from "./RunDetails.module.css";
 
 export function RunDetails({ run, onClose }: RunDetailsProps) {

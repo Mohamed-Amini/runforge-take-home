@@ -1,8 +1,8 @@
 import { useId } from "react";
-import { RunTimestamp } from "./RunTimestamp";
-import { StatusBadge } from "./StatusBadge";
-import { formatDuration } from "./run-display";
-import type { RunListProps } from "./types/run-list-props.interface";
+import { RunTimestamp } from "../RunTimestamp/RunTimestamp";
+import { StatusBadge } from "../StatusBadge/StatusBadge";
+import { formatDuration } from "../run-display";
+import type { RunListProps } from "./run-list-props.interface";
 import styles from "./RunList.module.css";
 
 const timingCell = `${styles["run-list__cell"]} ${styles["run-list__timing"]}`;

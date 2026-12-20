@@ -1,4 +1,4 @@
-import type { StatePanelProps } from "./types/state-panel-props.type";
+import type { StatePanelProps } from "./state-panel-props.type";
 import styles from "./StatePanel.module.css";
 
 export function StatePanel(props: StatePanelProps) {

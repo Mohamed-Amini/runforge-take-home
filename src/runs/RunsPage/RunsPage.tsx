@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { StatePanel } from "../components/StatePanel";
-import { WorkspaceHeader } from "../components/WorkspaceHeader";
-import { RunDetails } from "./RunDetails";
-import { RunFilters } from "./RunFilters";
-import { RunList } from "./RunList";
-import { loadRuns } from "./mock-runs";
-import { filterRuns, sortRuns } from "./run";
-import { statusLabels } from "./run-display";
-import { useRunFilters } from "./useRunFilters";
-import type { RequestState } from "./types/request-state.type";
-import type { RunSort } from "./types/run-sort.type";
+import { StatePanel } from "../../components/StatePanel/StatePanel";
+import { WorkspaceHeader } from "../../components/WorkspaceHeader/WorkspaceHeader";
+import { RunDetails } from "../RunDetails/RunDetails";
+import { RunFilters } from "../RunFilters/RunFilters";
+import { RunList } from "../RunList/RunList";
+import { loadRuns } from "../mock-runs";
+import { filterRuns, sortRuns } from "../run";
+import { statusLabels } from "../run-display";
+import { useRunFilters } from "../useRunFilters";
+import type { RequestState } from "../types/request-state.type";
+import type { RunSort } from "../types/run-sort.type";
 import styles from "./RunsPage.module.css";
 
 export function RunsPage() {

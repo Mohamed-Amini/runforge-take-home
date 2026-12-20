@@ -1,4 +1,4 @@
-import type { RunStatus } from "./run-status.type";
+import type { RunStatus } from "../types/run-status.type";
 
 export interface StatusBadgeProps {
   status: RunStatus;

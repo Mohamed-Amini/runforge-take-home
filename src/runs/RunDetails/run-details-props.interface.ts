@@ -1,4 +1,4 @@
-import type { Run } from "./run.interface";
+import type { Run } from "../types/run.interface";
 
 export interface RunDetailsProps {
   run: Run;

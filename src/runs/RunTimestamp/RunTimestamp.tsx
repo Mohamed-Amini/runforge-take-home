@@ -1,5 +1,5 @@
-import { formatCreatedAt } from "./run-display";
-import type { RunTimestampProps } from "./types/run-timestamp-props.interface";
+import { formatCreatedAt } from "../run-display";
+import type { RunTimestampProps } from "./run-timestamp-props.interface";
 
 export function RunTimestamp({ createdAt }: RunTimestampProps) {
   const formattedDate = formatCreatedAt(createdAt);

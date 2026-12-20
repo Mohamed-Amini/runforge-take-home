@@ -1,5 +1,5 @@
-import { statusLabels } from "./run-display";
-import type { StatusBadgeProps } from "./types/status-badge-props.interface";
+import { statusLabels } from "../run-display";
+import type { StatusBadgeProps } from "./status-badge-props.interface";
 import styles from "./StatusBadge.module.css";
 
 export function StatusBadge({ status }: StatusBadgeProps) {

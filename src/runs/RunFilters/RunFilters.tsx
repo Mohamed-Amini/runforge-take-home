@@ -1,8 +1,8 @@
 import { useId } from "react";
-import { statusLabels } from "./run-display";
-import type { RunFiltersProps } from "./types/run-filters-props.interface";
-import type { RunSort } from "./types/run-sort.type";
-import type { StatusFilter } from "./types/status-filter.type";
+import { statusLabels } from "../run-display";
+import type { RunFiltersProps } from "./run-filters-props.interface";
+import type { RunSort } from "../types/run-sort.type";
+import type { StatusFilter } from "../types/status-filter.type";
 import styles from "./RunFilters.module.css";
 
 const filterOptions = [
