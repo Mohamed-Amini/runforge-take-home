@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { StatePanel } from "../components/StatePanel";
-import { WorkspaceNav } from "../components/WorkspaceNav";
+import { WorkspaceHeader } from "../components/WorkspaceHeader";
 import { RunDetails } from "./RunDetails";
 import { RunFilters } from "./RunFilters";
 import { RunList } from "./RunList";
@@ -84,7 +84,7 @@ export function RunsPage() {
 
   return (
     <div className={pageClass}>
-      <WorkspaceNav onFindRun={() => searchInputRef.current?.focus()} />
+      <WorkspaceHeader />
       <main ref={mainRef} className={styles["runs-page__main"]}>
         <h1 id="overview" ref={headingRef} tabIndex={-1} className={styles["runs-page__title"]}>Runs</h1>
         <RunFilters
