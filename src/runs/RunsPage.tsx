@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { StatePanel } from "../components/StatePanel";
 import { RunDetails } from "./RunDetails";
 import { RunFilters } from "./RunFilters";
 import { RunList } from "./RunList";
@@ -84,25 +85,20 @@ export function RunsPage() {
         <p role="status" className={styles["runs-page__announcement"]}>
           {request.kind === "loading" ? "Loading agent runs." : request.kind === "ready" ? resultAnnouncement : ""}
         </p>
-        {request.kind === "loading" && <p className={styles["runs-page__state"]}>Loading runs…</p>}
+        {request.kind === "loading" && <StatePanel kind="loading" message="Loading runs…" />}
         {request.kind === "error" && (
-          <div className={styles["runs-page__state"]}>
-            <p role="alert" className={styles["runs-page__message"]}>Couldn’t load runs.</p>
-            <button type="button" className={styles["runs-page__action"]} onClick={retry}>
-              Retry
-            </button>
-          </div>
+          <StatePanel kind="error" message="Couldn’t load runs." actionLabel="Retry" onAction={retry} />
         )}
         {request.kind === "ready" && (
           <>
             <p className={styles["runs-page__count"]}>{countText}</p>
             {count > 0 ? <RunList runs={visibleRuns} selectedId={selectedId} onOpenRun={setSelectedId} /> : (
-              <div className={styles["runs-page__state"]}>
-                <p className={styles["runs-page__message"]}>No runs match your search and filters.</p>
-                <button type="button" className={styles["runs-page__action"]} onClick={clearFilters}>
-                  Clear filters
-                </button>
-              </div>
+              <StatePanel
+                kind="empty"
+                message="No runs match your search and filters."
+                actionLabel="Clear filters"
+                onAction={clearFilters}
+              />
             )}
           </>
         )}
