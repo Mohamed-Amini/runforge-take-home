@@ -5,6 +5,7 @@ import { RunFilters } from "./RunFilters";
 import { RunList } from "./RunList";
 import { loadRuns } from "./mock-runs";
 import { filterRuns } from "./run";
+import { statusLabels } from "./run-display";
 import type { RequestState } from "./types/request-state.type";
 import type { StatusFilter } from "./types/status-filter.type";
 import styles from "./RunsPage.module.css";
@@ -43,12 +44,16 @@ export function RunsPage() {
   const selectedRun = request.kind === "ready" ? request.runs.find((run) => run.id === selectedId) : undefined;
   const count = visibleRuns.length;
   const countText = request.kind === "ready" ? `${count} of ${request.runs.length} runs` : "";
+  const searchTerm = query.trim();
+  const statusContext = status === "all" ? "" : ` Status filter: ${statusLabels[status]}.`;
+  const searchContext = searchTerm ? ` Search: ${searchTerm}.` : "";
+  const nextAnnouncement = countText && `Showing ${countText}.${statusContext}${searchContext}`;
 
   useEffect(() => {
-    if (!countText) return;
-    const timer = window.setTimeout(() => setResultAnnouncement(`Showing ${countText}.`), 250);
+    if (!nextAnnouncement) return;
+    const timer = window.setTimeout(() => setResultAnnouncement(nextAnnouncement), 250);
     return () => window.clearTimeout(timer);
-  }, [countText, query]);
+  }, [nextAnnouncement]);
 
   const pageClass = selectedRun
     ? `${styles["runs-page"]} ${styles["runs-page--details-open"]}`
