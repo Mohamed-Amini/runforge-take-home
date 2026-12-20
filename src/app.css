@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --surface: #fff;
+  --navy: #14243a;
+  --muted: #526175;
+  --border: #dedbd4;
+  --focus: #315eb7;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--navy);
+  background: var(--paper);
+  font-synthesis: none;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 0;
+  margin: 0;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code,
+pre {
+  font-family: "Cascadia Mono", Consolas, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}

@@ -1,0 +1,148 @@
+.tableWrap {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: start;
+  font-size: 0.87rem;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem clamp(0.65rem, 1.4vw, 1.1rem);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table thead {
+  background: #f9f8f4;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.table thead th:nth-child(1) { width: 25%; }
+.table thead th:nth-child(3) { width: 8.5rem; }
+.table thead th:nth-child(4) { width: 10rem; }
+.table thead th:nth-child(5) { width: 6rem; }
+
+.table tbody tr {
+  border-block-start: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.table tbody tr:hover {
+  background: #f9f8f4;
+}
+
+.table tbody tr[data-selected="true"] {
+  background: #edf2f8;
+}
+
+.runButton {
+  padding: 0;
+  border: 0;
+  border-radius: 0.2rem;
+  background: transparent;
+  color: var(--navy);
+  font-weight: 700;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.runButton:hover {
+  text-decoration: underline;
+}
+
+.repository {
+  display: block;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.branch {
+  display: inline-block;
+  max-width: 100%;
+  margin-block-start: 0.22rem;
+  padding: 0.04rem 0.3rem;
+  border-radius: 0.25rem;
+  background: #eef0f2;
+  color: #304158;
+  font-size: 0.79rem;
+  overflow-wrap: anywhere;
+}
+
+.timing {
+  color: var(--muted);
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards {
+  display: none;
+}
+
+@media (max-width: 45rem) {
+  .tableWrap {
+    display: none;
+  }
+
+  .cards {
+    display: grid;
+    gap: 0.62rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    gap: 0.46rem;
+    padding: 0.88rem;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--surface);
+    color: var(--navy);
+    text-align: start;
+  }
+
+  .card:hover {
+    border-color: #9daabe;
+  }
+
+  .cardTitle,
+  .cardFooter {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.55rem;
+  }
+
+  .cardTitle {
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+
+  .cardArrow {
+    color: var(--muted);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .card .repository {
+    font-size: 0.82rem;
+  }
+
+  .card .branch {
+    width: fit-content;
+  }
+}

@@ -50,11 +50,6 @@
   background: var(--paper, #f7f5ef);
 }
 
-.status {
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
 .metadata {
   display: grid;
   gap: 0.7rem;
@@ -104,7 +99,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 38rem) {
+@media (max-width: 45rem) {
   .dialog {
     width: 100%;
     border: 0;

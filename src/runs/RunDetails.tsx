@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
+import { StatusBadge } from "./StatusBadge";
 import type { Run } from "./run";
-import { formatCreatedAt, formatDuration, statusLabels } from "./run-display";
+import { formatCreatedAt, formatDuration } from "./run-display";
 import styles from "./RunDetails.module.css";
 
 interface RunDetailsProps {
@@ -27,7 +28,7 @@ export function RunDetails({ run, onClose }: RunDetailsProps) {
     >
       <header className={styles.heading}>
         <div>
-          <span className={styles.status} data-status={run.status}>{statusLabels[run.status]}</span>
+          <StatusBadge status={run.status} />
           <h2 id={titleId}>{run.name}</h2>
         </div>
         <button type="button" className={styles.close} onClick={() => dialogRef.current?.close()}>
