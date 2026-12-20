@@ -13,8 +13,9 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
   hourCycle: "h23",
 });
 
-export function formatCreatedAt(date: string): string {
-  return dateFormatter.format(new Date(date));
+export function formatCreatedAt(date: string): string | undefined {
+  const createdAt = new Date(date);
+  return Number.isNaN(createdAt.getTime()) ? undefined : dateFormatter.format(createdAt);
 }
 
 export function formatDuration(seconds: number | undefined): string {

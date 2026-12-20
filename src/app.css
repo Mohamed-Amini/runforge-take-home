@@ -5,6 +5,7 @@
   --navy: #14243a;
   --muted: #526175;
   --border: #dedbd4;
+  --control-border: #768291;
   --focus: #315eb7;
   font-family: "Segoe UI", system-ui, sans-serif;
   color: var(--navy);

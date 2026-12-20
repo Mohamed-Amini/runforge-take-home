@@ -20,9 +20,11 @@ bunx playwright install chromium
 bun run test
 ```
 
-The browser tests cover status filtering, name and repository search, combined filters and reset, keyboard access to details and return focus, an error followed by Retry, and the 360 px layout.
+The browser tests cover status filtering, combined search and reset, keyboard focus after clearing filters or retrying, optional run details, screen-reader announcement timing, and mobile and tablet layouts.
 
 To try the error flow manually, add `?simulate=error` to the development URL. The first request will fail. Select **Retry** to load the six runs. The production dashboard uses the normal successful mock path.
+
+GitHub Actions runs the frozen install, type check, production build, and Chromium tests for pull requests and pushes to the integration branch.
 
 ## Project structure
 

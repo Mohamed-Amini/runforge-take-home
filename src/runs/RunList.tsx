@@ -1,16 +1,23 @@
+import { useId } from "react";
+import { RunTimestamp } from "./RunTimestamp";
 import { StatusBadge } from "./StatusBadge";
-import { formatCreatedAt, formatDuration } from "./run-display";
+import { formatDuration } from "./run-display";
 import type { RunListProps } from "./types/run-list-props.interface";
 import styles from "./RunList.module.css";
 
 const timingCell = `${styles["run-list__cell"]} ${styles["run-list__timing"]}`;
 const row = styles["run-list__row"];
 const selectedRow = `${row} ${styles["run-list__row--selected"]}`;
+const card = styles["run-list__card"];
+const selectedCard = `${card} ${styles["run-list__card--selected"]}`;
+const cardRepository = `${styles["run-list__repository"]} ${styles["run-list__repository--compact"]}`;
 
 export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
+  const cardDescriptionId = useId();
+
   return (
     <div className={styles["run-list"]}>
-      <div className={styles["run-list__table-wrap"]}>
+      <div className={styles["run-list__table-wrap"]} tabIndex={0} role="region" aria-label="Scrollable agent runs">
         <table className={styles["run-list__table"]} aria-label="Agent runs">
           <thead className={styles["run-list__head"]}>
             <tr>
@@ -27,7 +34,12 @@ export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
                 key={run.id}
                 className={run.id === selectedId ? selectedRow : row}
                 onClick={(event) => {
-                  event.currentTarget.querySelector("button")?.focus();
+                  const button = event.currentTarget.querySelector("button");
+                  const selection = window.getSelection();
+                  const selectingRowText =
+                    selection && !selection.isCollapsed && selection.containsNode(event.currentTarget, true);
+                  if (event.target !== button && selectingRowText) return;
+                  button?.focus();
                   onOpenRun(run.id);
                 }}
               >
@@ -47,7 +59,7 @@ export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
                 </td>
                 <td className={styles["run-list__cell"]}><StatusBadge status={run.status} /></td>
                 <td className={timingCell}>
-                  <time dateTime={run.createdAt}>{formatCreatedAt(run.createdAt)}</time>
+                  <RunTimestamp createdAt={run.createdAt} />
                 </td>
                 <td className={timingCell}>{formatDuration(run.durationSeconds)}</td>
               </tr>
@@ -60,24 +72,28 @@ export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
           <li key={run.id}>
             <button
               type="button"
-              className={styles["run-list__card"]}
+              className={run.id === selectedId ? selectedCard : card}
               aria-label={`Open ${run.name}`}
               aria-haspopup="dialog"
+              aria-describedby={`${cardDescriptionId}-${run.id}`}
               onClick={(event) => {
                 event.currentTarget.focus();
                 onOpenRun(run.id);
               }}
             >
               <span className={styles["run-list__card-title"]}>
-                {run.name}<span className={styles["run-list__card-arrow"]} aria-hidden="true">›</span>
+                <span className={styles["run-list__card-name"]}>{run.name}</span>
+                <span className={styles["run-list__card-arrow"]} aria-hidden="true">›</span>
               </span>
-              <span className={styles["run-list__repository"]}>{run.repository}</span>
-              <code className={styles["run-list__branch"]}>{run.branch}</code>
-              <span className={styles["run-list__card-footer"]}>
-                <StatusBadge status={run.status} />
-                <span className={styles["run-list__timing"]}>
-                  <time dateTime={run.createdAt}>{formatCreatedAt(run.createdAt)}</time>
-                  {run.durationSeconds !== undefined && ` · ${formatDuration(run.durationSeconds)}`}
+              <span id={`${cardDescriptionId}-${run.id}`} className={styles["run-list__card-metadata"]}>
+                <span className={cardRepository}>{run.repository}</span>
+                <code className={styles["run-list__branch"]}>{run.branch}</code>
+                <span className={styles["run-list__card-footer"]}>
+                  <StatusBadge status={run.status} />
+                  <span className={styles["run-list__timing"]}>
+                    <RunTimestamp createdAt={run.createdAt} />
+                    {run.durationSeconds !== undefined && ` · ${formatDuration(run.durationSeconds)}`}
+                  </span>
                 </span>
               </span>
             </button>

@@ -37,8 +37,9 @@
 
 .run-details__close {
   flex: none;
+  min-height: 2.75rem;
   padding: 0.5rem 0.8rem;
-  border: 1px solid var(--border, #dedbd4);
+  border: 1px solid var(--control-border);
   border-radius: 0.45rem;
   background: #fff;
   color: currentColor;
@@ -94,7 +95,7 @@
   overflow: auto;
 }
 
-.run-details__result {
+.run-details__body-text {
   margin: 0;
   overflow-wrap: anywhere;
 }

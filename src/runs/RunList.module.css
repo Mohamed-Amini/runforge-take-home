@@ -11,6 +11,7 @@
 
 .run-list__table {
   width: 100%;
+  min-inline-size: 52rem;
   border-collapse: collapse;
   table-layout: fixed;
   text-align: start;
@@ -72,6 +73,7 @@
 
 .run-list__branch {
   display: inline-block;
+  justify-self: start;
   max-width: 100%;
   margin-block-start: 0.22rem;
   padding: 0.04rem 0.3rem;
@@ -92,7 +94,7 @@
   display: none;
 }
 
-@media (max-width: 45rem) {
+@media (max-width: 52rem) {
   .run-list__table-wrap {
     display: none;
   }
@@ -122,7 +124,6 @@
     border-color: #9daabe;
   }
 
-  .run-list__card-title,
   .run-list__card-footer {
     display: flex;
     min-width: 0;
@@ -133,8 +134,21 @@
   }
 
   .run-list__card-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.55rem;
     font-weight: 750;
+  }
+
+  .run-list__card-name {
     overflow-wrap: anywhere;
+  }
+
+  .run-list__card-metadata {
+    display: grid;
+    min-width: 0;
+    gap: 0.46rem;
   }
 
   .run-list__card-arrow {
@@ -143,11 +157,20 @@
     line-height: 1;
   }
 
-  .run-list__card .run-list__repository {
+  .run-list__repository--compact {
     font-size: 0.82rem;
   }
 
-  .run-list__card .run-list__branch {
-    width: fit-content;
+  .run-list__card--selected {
+    border-color: var(--control-border);
+    background: #edf2f8;
+  }
+}
+
+@media (forced-colors: active) {
+  .run-list__row--selected,
+  .run-list__card--selected {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
   }
 }
