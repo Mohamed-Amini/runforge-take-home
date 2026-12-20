@@ -44,3 +44,5 @@ jobs:
         run: bunx playwright install --with-deps chromium
       - name: Run browser tests
         run: bun run test --workers=1
+      - name: Smoke-test the production bundle
+        run: bun run test:preview --workers=1

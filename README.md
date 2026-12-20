@@ -26,6 +26,8 @@ To try the error flow manually, add `?simulate=error` to the development URL. Th
 
 GitHub Actions runs the frozen install, type check, production build, and Chromium tests for pull requests and pushes to the integration branch.
 
+CI also smoke-tests the built bundle with Vite preview. To run that check locally, run `bun run build` followed by `bun run test:preview`.
+
 The pull request check allows up to 700 changed text lines in total and 400 per commit. Added and deleted lines both count, including tests, documentation, and lockfiles.
 
 ## Project structure
