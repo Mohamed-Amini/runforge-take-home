@@ -46,6 +46,7 @@ export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
                 <th scope="row" className={styles["run-list__cell"]}>
                   <button
                     type="button"
+                    data-run-opener={run.id}
                     className={styles["run-list__button"]}
                     aria-label={`Open ${run.name}`}
                     aria-haspopup="dialog"
@@ -72,6 +73,7 @@ export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
           <li key={run.id}>
             <button
               type="button"
+              data-run-opener={run.id}
               className={run.id === selectedId ? selectedCard : card}
               aria-label={`Open ${run.name}`}
               aria-haspopup="dialog"

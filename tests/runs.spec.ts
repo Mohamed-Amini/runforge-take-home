@@ -77,6 +77,29 @@ test("shows loading, handles a mock failure, and retries", async ({ page }) => {
   await expect(page.getByRole("alert")).toBeHidden();
 });
 
+test("returns dialog focus to the visible run opener across the layout breakpoint", async ({ page }) => {
+  await page.goto("/");
+  const tableOpener = page.getByRole("table", { name: "Agent runs" })
+    .getByRole("button", { name: "Open Release readiness" });
+  const cardOpener = page.getByRole("list", { name: "Agent runs" })
+    .getByRole("button", { name: "Open Release readiness" });
+  const details = page.getByRole("dialog", { name: "Release readiness" });
+
+  await tableOpener.press("Enter");
+  await expect(details).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.keyboard.press("Escape");
+  await expect(details).toBeHidden();
+  await expect(cardOpener).toBeFocused();
+
+  await cardOpener.press("Enter");
+  await expect(details).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await details.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(details).toBeHidden();
+  await expect(tableOpener).toBeFocused();
+});
+
 test("keeps the 360 px layout within the viewport, including long repositories and logs", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
