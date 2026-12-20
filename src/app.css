@@ -1,3 +1,5 @@
+@import "./fonts.css";
+
 :root {
   color-scheme: light;
   --paper: #f7f5ef;
@@ -7,7 +9,9 @@
   --border: #dedbd4;
   --control-border: #768291;
   --focus: #315eb7;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  --display-font: "Playfair Display", Georgia, serif;
+  --mono-font: "IBM Plex Mono", Consolas, monospace;
+  font-family: Inter, system-ui, sans-serif;
   color: var(--navy);
   background: var(--paper);
   font-synthesis: none;
@@ -38,8 +42,9 @@ button {
 }
 
 code,
-pre {
-  font-family: "Cascadia Mono", Consolas, monospace;
+pre,
+time {
+  font-family: var(--mono-font);
 }
 
 :focus-visible {
