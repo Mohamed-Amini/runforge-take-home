@@ -1,0 +1,83 @@
+import { useEffect, useState } from "react";
+import { RunFilters } from "./RunFilters";
+import { RunList } from "./RunList";
+import { loadRuns } from "./mock-runs";
+import { filterRuns } from "./run";
+import type { Run, StatusFilter } from "./run";
+
+type RequestState =
+  | { kind: "loading" }
+  | { kind: "ready"; runs: readonly Run[] }
+  | { kind: "error" };
+
+export function RunsPage() {
+  const [request, setRequest] = useState<RequestState>({ kind: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<StatusFilter>("all");
+  const simulateError =
+    import.meta.env.DEV && new URLSearchParams(location.search).get("simulate") === "error";
+
+  useEffect(() => {
+    let active = true;
+
+    async function requestRuns() {
+      try {
+        const runs = await loadRuns();
+        if (simulateError && attempt === 0) throw new Error("Simulated load failure");
+        if (active) setRequest({ kind: "ready", runs });
+      } catch {
+        if (active) setRequest({ kind: "error" });
+      }
+    }
+
+    void requestRuns();
+    return () => { active = false; };
+  }, [attempt, simulateError]);
+
+  const visibleRuns = request.kind === "ready" ? filterRuns(request.runs, query, status) : [];
+  const count = visibleRuns.length;
+
+  return (
+    <>
+      <header>Runforge</header>
+      <main>
+        <h1>Runs</h1>
+        <RunFilters
+          query={query}
+          status={status}
+          onQueryChange={setQuery}
+          onStatusChange={setStatus}
+        />
+        {request.kind === "loading" && <p role="status">Loading runs…</p>}
+        {request.kind === "error" && (
+          <div>
+            <p role="alert">Couldn’t load runs.</p>
+            <button type="button" onClick={() => {
+              setRequest({ kind: "loading" });
+              setAttempt((previous) => previous + 1);
+            }}>
+              Retry
+            </button>
+          </div>
+        )}
+        {request.kind === "ready" && (
+          <>
+            <p role="status">{count} of {request.runs.length} runs</p>
+            {count > 0 ? <RunList runs={visibleRuns} /> : (
+              <div>
+                <p>No runs match your search and filters.</p>
+                <button type="button" onClick={() => {
+                  setQuery("");
+                  setStatus("all");
+                }}>
+                  Clear filters
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </main>
+    </>
+  );
+}
