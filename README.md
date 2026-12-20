@@ -31,5 +31,5 @@ To try the error flow manually, add `?simulate=error` to the development URL. Th
 - `src/runs/mock-runs.ts` contains the local data and Promise-based loader.
 - `src/runs/RunsPage.tsx` owns the request, filters, and selected run.
 - `src/runs/RunFilters.tsx`, `RunList.tsx`, and `RunDetails.tsx` handle controls, list rendering, and details.
-- Component CSS Modules and `src/app.css` provide the responsive layout and shared styles.
+- Component CSS Modules use BEM class names. `src/app.css` provides global styles and tokens.
 - `tests/runs.spec.ts` verifies the primary flows in Chromium.

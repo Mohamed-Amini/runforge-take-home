@@ -1,31 +1,30 @@
-.toolbar {
+.run-filters {
   display: flex;
   align-items: end;
   gap: 1rem;
   flex-wrap: wrap;
 }
 
-.searchGroup,
-.statusSelect {
+.run-filters__search-group,
+.run-filters__status-select {
   display: grid;
   gap: 0.35rem;
   min-width: 0;
 }
 
-.searchGroup {
+.run-filters__search-group {
   flex: 1 1 15rem;
   max-width: 26rem;
 }
 
-.label,
-.statusGroup legend {
+.run-filters__label {
   padding: 0;
   font-size: 0.8rem;
   font-weight: 650;
 }
 
-.search,
-.select {
+.run-filters__search,
+.run-filters__select {
   width: 100%;
   min-width: 0;
   min-height: 2.75rem;
@@ -37,22 +36,22 @@
   font-size: 0.9rem;
 }
 
-.search::placeholder {
+.run-filters__search::placeholder {
   color: var(--muted);
 }
 
-.statusSelect {
+.run-filters__status-select {
   display: none;
 }
 
-.statusGroup {
+.run-filters__status-group {
   min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.options {
+.run-filters__options {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -65,13 +64,13 @@
   background: var(--surface);
 }
 
-.option {
+.run-filters__option {
   position: relative;
   display: block;
   cursor: pointer;
 }
 
-.option input {
+.run-filters__radio {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -80,7 +79,7 @@
   clip-path: inset(50%);
 }
 
-.option span {
+.run-filters__option-text {
   display: block;
   padding: 0.4rem 0.68rem;
   border-radius: 0.3rem;
@@ -88,40 +87,40 @@
   font-weight: 650;
 }
 
-.option:hover span {
+.run-filters__option:hover .run-filters__option-text {
   background: var(--paper);
 }
 
-.option input:checked + span {
+.run-filters__radio:checked + .run-filters__option-text {
   background: var(--navy);
   color: #fff;
 }
 
-.option input:focus-visible + span {
+.run-filters__radio:focus-visible + .run-filters__option-text {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 @media (max-width: 45rem) {
-  .toolbar {
+  .run-filters {
     display: grid;
     gap: 0.8rem;
   }
 
-  .searchGroup {
+  .run-filters__search-group {
     max-width: none;
   }
 
-  .search,
-  .select {
+  .run-filters__search,
+  .run-filters__select {
     font-size: 1rem;
   }
 
-  .statusGroup {
+  .run-filters__status-group {
     display: none;
   }
 
-  .statusSelect {
+  .run-filters__status-select {
     display: grid;
   }
 }

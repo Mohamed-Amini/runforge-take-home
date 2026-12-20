@@ -37,28 +37,31 @@ export function RunsPage() {
   const visibleRuns = request.kind === "ready" ? filterRuns(request.runs, query, status) : [];
   const selectedRun = request.kind === "ready" ? request.runs.find((run) => run.id === selectedId) : undefined;
   const count = visibleRuns.length;
+  const pageClass = selectedRun
+    ? `${styles["runs-page"]} ${styles["runs-page--details-open"]}`
+    : styles["runs-page"];
 
   return (
-    <div className={styles.shell} data-details={Boolean(selectedRun)}>
-      <header className={styles.bar}>
-        <div className={styles.barInner}>
-          <span className={styles.mark} aria-hidden="true">⌁</span>
+    <div className={pageClass}>
+      <header className={styles["runs-page__bar"]}>
+        <div className={styles["runs-page__bar-inner"]}>
+          <span className={styles["runs-page__mark"]} aria-hidden="true">⌁</span>
           Runforge
         </div>
       </header>
-      <main className={styles.main}>
-        <h1>Runs</h1>
+      <main className={styles["runs-page__main"]}>
+        <h1 className={styles["runs-page__title"]}>Runs</h1>
         <RunFilters
           query={query}
           status={status}
           onQueryChange={setQuery}
           onStatusChange={setStatus}
         />
-        {request.kind === "loading" && <p role="status" className={styles.state}>Loading runs…</p>}
+        {request.kind === "loading" && <p role="status" className={styles["runs-page__state"]}>Loading runs…</p>}
         {request.kind === "error" && (
-          <div className={styles.state}>
-            <p role="alert">Couldn’t load runs.</p>
-            <button type="button" className={styles.action} onClick={() => {
+          <div className={styles["runs-page__state"]}>
+            <p role="alert" className={styles["runs-page__message"]}>Couldn’t load runs.</p>
+            <button type="button" className={styles["runs-page__action"]} onClick={() => {
               setRequest({ kind: "loading" });
               setAttempt((previous) => previous + 1);
             }}>
@@ -68,11 +71,11 @@ export function RunsPage() {
         )}
         {request.kind === "ready" && (
           <>
-            <p role="status" className={styles.count}>{count} of {request.runs.length} runs</p>
+            <p role="status" className={styles["runs-page__count"]}>{count} of {request.runs.length} runs</p>
             {count > 0 ? <RunList runs={visibleRuns} selectedId={selectedId} onOpenRun={setSelectedId} /> : (
-              <div className={styles.state}>
-                <p>No runs match your search and filters.</p>
-                <button type="button" className={styles.action} onClick={() => {
+              <div className={styles["runs-page__state"]}>
+                <p className={styles["runs-page__message"]}>No runs match your search and filters.</p>
+                <button type="button" className={styles["runs-page__action"]} onClick={() => {
                   setQuery("");
                   setStatus("all");
                 }}>
