@@ -1,4 +1,4 @@
-.dialog {
+.run-details {
   position: fixed;
   inset: 0 0 0 auto;
   box-sizing: border-box;
@@ -16,11 +16,11 @@
   overscroll-behavior: contain;
 }
 
-.dialog::backdrop {
+.run-details::backdrop {
   background: rgb(20 36 58 / 14%);
 }
 
-.heading {
+.run-details__heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -28,14 +28,14 @@
   min-width: 0;
 }
 
-.heading h2 {
+.run-details__title {
   margin: 0.65rem 0 0;
   font-size: 1.65rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.close {
+.run-details__close {
   flex: none;
   padding: 0.5rem 0.8rem;
   border: 1px solid var(--border, #dedbd4);
@@ -46,43 +46,43 @@
   cursor: pointer;
 }
 
-.close:hover {
+.run-details__close:hover {
   background: var(--paper, #f7f5ef);
 }
 
-.metadata {
+.run-details__metadata {
   display: grid;
   gap: 0.7rem;
   margin: 1.4rem 0;
 }
 
-.metadata > div {
+.run-details__field {
   display: grid;
   grid-template-columns: 6rem minmax(0, 1fr);
   gap: 0.5rem;
 }
 
-.metadata dt {
+.run-details__term {
   color: var(--muted, #526175);
 }
 
-.metadata dd {
+.run-details__value {
   min-width: 0;
   margin: 0;
   overflow-wrap: anywhere;
 }
 
-.section {
+.run-details__section {
   border-block-start: 1px solid var(--border, #dedbd4);
   padding-block: 1.1rem;
 }
 
-.section h3 {
+.run-details__section-title {
   margin: 0 0 0.75rem;
   font-size: 1.05rem;
 }
 
-.logs {
+.run-details__logs {
   max-width: 100%;
   margin: 0;
   padding: 1rem;
@@ -94,13 +94,13 @@
   overflow: auto;
 }
 
-.result {
+.run-details__result {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 45rem) {
-  .dialog {
+  .run-details {
     width: 100%;
     border: 0;
   }

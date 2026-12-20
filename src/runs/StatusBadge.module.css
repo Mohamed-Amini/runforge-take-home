@@ -1,4 +1,4 @@
-.badge {
+.status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -10,7 +10,7 @@
   line-height: 1.25;
 }
 
-.badge::before {
+.status-badge::before {
   content: "";
   width: 0.35rem;
   height: 0.35rem;
@@ -19,22 +19,22 @@
   background: currentColor;
 }
 
-.badge[data-status="queued"] {
+.status-badge--queued {
   background: #faedd4;
   color: #774500;
 }
 
-.badge[data-status="running"] {
+.status-badge--running {
   background: #e4edfc;
   color: #1b4e99;
 }
 
-.badge[data-status="succeeded"] {
+.status-badge--succeeded {
   background: #e1f1e7;
   color: #1d603a;
 }
 
-.badge[data-status="failed"] {
+.status-badge--failed {
   background: #fae5e3;
   color: #8e2a2a;
 }

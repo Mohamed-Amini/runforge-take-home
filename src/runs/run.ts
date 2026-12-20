@@ -1,18 +1,5 @@
-export type RunStatus = "queued" | "running" | "succeeded" | "failed";
-
-export type StatusFilter = "all" | RunStatus;
-
-export interface Run {
-  id: string;
-  name: string;
-  repository: string;
-  branch: string;
-  createdAt: string;
-  status: RunStatus;
-  durationSeconds?: number;
-  logs: string[];
-  result?: string;
-}
+import type { Run } from "./types/run.interface";
+import type { StatusFilter } from "./types/status-filter.type";
 
 export function filterRuns(
   runs: readonly Run[],

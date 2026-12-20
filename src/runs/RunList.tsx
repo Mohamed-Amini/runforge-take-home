@@ -1,68 +1,66 @@
 import { StatusBadge } from "./StatusBadge";
-import type { Run } from "./run";
 import { formatCreatedAt, formatDuration } from "./run-display";
+import type { RunListProps } from "./types/run-list-props.interface";
 import styles from "./RunList.module.css";
 
-interface RunListProps {
-  runs: readonly Run[];
-  selectedId: string | undefined;
-  onOpenRun: (id: string) => void;
-}
+const timingCell = `${styles["run-list__cell"]} ${styles["run-list__timing"]}`;
+const row = styles["run-list__row"];
+const selectedRow = `${row} ${styles["run-list__row--selected"]}`;
 
 export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
   return (
-    <>
-      <div className={styles.tableWrap}>
-        <table className={styles.table} aria-label="Agent runs">
-          <thead>
+    <div className={styles["run-list"]}>
+      <div className={styles["run-list__table-wrap"]}>
+        <table className={styles["run-list__table"]} aria-label="Agent runs">
+          <thead className={styles["run-list__head"]}>
             <tr>
-              <th scope="col">Run</th>
-              <th scope="col">Repository / branch</th>
-              <th scope="col">Status</th>
-              <th scope="col">Created</th>
-              <th scope="col">Duration</th>
+              <th scope="col" className={styles["run-list__heading"]}>Run</th>
+              <th scope="col" className={styles["run-list__heading"]}>Repository / branch</th>
+              <th scope="col" className={styles["run-list__heading"]}>Status</th>
+              <th scope="col" className={styles["run-list__heading"]}>Created</th>
+              <th scope="col" className={styles["run-list__heading"]}>Duration</th>
             </tr>
           </thead>
           <tbody>
             {runs.map((run) => (
               <tr
                 key={run.id}
-                data-selected={run.id === selectedId}
+                className={run.id === selectedId ? selectedRow : row}
                 onClick={(event) => {
                   event.currentTarget.querySelector("button")?.focus();
                   onOpenRun(run.id);
                 }}
               >
-                <th scope="row">
+                <th scope="row" className={styles["run-list__cell"]}>
                   <button
                     type="button"
-                    className={styles.runButton}
+                    className={styles["run-list__button"]}
                     aria-label={`Open ${run.name}`}
                     aria-haspopup="dialog"
                   >
                     {run.name}
                   </button>
                 </th>
-                <td>
-                  <span className={styles.repository}>{run.repository}</span>
-                  <code className={styles.branch}>{run.branch}</code>
+                <td className={styles["run-list__cell"]}>
+                  <span className={styles["run-list__repository"]}>{run.repository}</span>
+                  <code className={styles["run-list__branch"]}>{run.branch}</code>
                 </td>
-                <td><StatusBadge status={run.status} /></td>
-                <td className={styles.timing}>
+                <td className={styles["run-list__cell"]}><StatusBadge status={run.status} /></td>
+                <td className={timingCell}>
                   <time dateTime={run.createdAt}>{formatCreatedAt(run.createdAt)}</time>
                 </td>
-                <td className={styles.timing}>{formatDuration(run.durationSeconds)}</td>
+                <td className={timingCell}>{formatDuration(run.durationSeconds)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <ul className={styles.cards} aria-label="Agent runs">
+      <ul className={styles["run-list__cards"]} aria-label="Agent runs">
         {runs.map((run) => (
           <li key={run.id}>
             <button
               type="button"
-              className={styles.card}
+              className={styles["run-list__card"]}
               aria-label={`Open ${run.name}`}
               aria-haspopup="dialog"
               onClick={(event) => {
@@ -70,14 +68,14 @@ export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
                 onOpenRun(run.id);
               }}
             >
-              <span className={styles.cardTitle}>
-                {run.name}<span className={styles.cardArrow} aria-hidden="true">›</span>
+              <span className={styles["run-list__card-title"]}>
+                {run.name}<span className={styles["run-list__card-arrow"]} aria-hidden="true">›</span>
               </span>
-              <span className={styles.repository}>{run.repository}</span>
-              <code className={styles.branch}>{run.branch}</code>
-              <span className={styles.cardFooter}>
+              <span className={styles["run-list__repository"]}>{run.repository}</span>
+              <code className={styles["run-list__branch"]}>{run.branch}</code>
+              <span className={styles["run-list__card-footer"]}>
                 <StatusBadge status={run.status} />
-                <span className={styles.timing}>
+                <span className={styles["run-list__timing"]}>
                   <time dateTime={run.createdAt}>{formatCreatedAt(run.createdAt)}</time>
                   {run.durationSeconds !== undefined && ` · ${formatDuration(run.durationSeconds)}`}
                 </span>
@@ -86,6 +84,6 @@ export function RunList({ runs, selectedId, onOpenRun }: RunListProps) {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }

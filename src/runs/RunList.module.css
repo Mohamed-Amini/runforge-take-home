@@ -1,11 +1,15 @@
-.tableWrap {
+.run-list {
+  min-width: 0;
+}
+
+.run-list__table-wrap {
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: 0.7rem;
   background: var(--surface);
 }
 
-.table {
+.run-list__table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
@@ -13,38 +17,39 @@
   font-size: 0.87rem;
 }
 
-.table th,
-.table td {
+.run-list__heading,
+.run-list__cell {
   padding: 0.85rem clamp(0.65rem, 1.4vw, 1.1rem);
   text-align: start;
   vertical-align: middle;
 }
 
-.table thead {
+.run-list__head {
   background: #f9f8f4;
   color: var(--muted);
   font-size: 0.75rem;
 }
 
-.table thead th:nth-child(1) { width: 25%; }
-.table thead th:nth-child(3) { width: 8.5rem; }
-.table thead th:nth-child(4) { width: 10rem; }
-.table thead th:nth-child(5) { width: 6rem; }
+.run-list__heading:nth-child(1) { width: 25%; }
+.run-list__heading:nth-child(3) { width: 8.5rem; }
+.run-list__heading:nth-child(4) { width: 10rem; }
+.run-list__heading:nth-child(5) { width: 6rem; }
 
-.table tbody tr {
+.run-list__row {
   border-block-start: 1px solid var(--border);
   cursor: pointer;
 }
 
-.table tbody tr:hover {
+.run-list__row:hover {
   background: #f9f8f4;
 }
 
-.table tbody tr[data-selected="true"] {
+.run-list__row--selected,
+.run-list__row--selected:hover {
   background: #edf2f8;
 }
 
-.runButton {
+.run-list__button {
   padding: 0;
   border: 0;
   border-radius: 0.2rem;
@@ -55,17 +60,17 @@
   overflow-wrap: anywhere;
 }
 
-.runButton:hover {
+.run-list__button:hover {
   text-decoration: underline;
 }
 
-.repository {
+.run-list__repository {
   display: block;
   font-weight: 650;
   overflow-wrap: anywhere;
 }
 
-.branch {
+.run-list__branch {
   display: inline-block;
   max-width: 100%;
   margin-block-start: 0.22rem;
@@ -77,22 +82,22 @@
   overflow-wrap: anywhere;
 }
 
-.timing {
+.run-list__timing {
   color: var(--muted);
   font-size: 0.81rem;
   font-variant-numeric: tabular-nums;
 }
 
-.cards {
+.run-list__cards {
   display: none;
 }
 
 @media (max-width: 45rem) {
-  .tableWrap {
+  .run-list__table-wrap {
     display: none;
   }
 
-  .cards {
+  .run-list__cards {
     display: grid;
     gap: 0.62rem;
     padding: 0;
@@ -100,7 +105,7 @@
     list-style: none;
   }
 
-  .card {
+  .run-list__card {
     display: grid;
     width: 100%;
     min-width: 0;
@@ -113,12 +118,12 @@
     text-align: start;
   }
 
-  .card:hover {
+  .run-list__card:hover {
     border-color: #9daabe;
   }
 
-  .cardTitle,
-  .cardFooter {
+  .run-list__card-title,
+  .run-list__card-footer {
     display: flex;
     min-width: 0;
     flex-wrap: wrap;
@@ -127,22 +132,22 @@
     gap: 0.35rem 0.55rem;
   }
 
-  .cardTitle {
+  .run-list__card-title {
     font-weight: 750;
     overflow-wrap: anywhere;
   }
 
-  .cardArrow {
+  .run-list__card-arrow {
     color: var(--muted);
     font-size: 1.2rem;
     line-height: 1;
   }
 
-  .card .repository {
+  .run-list__card .run-list__repository {
     font-size: 0.82rem;
   }
 
-  .card .branch {
+  .run-list__card .run-list__branch {
     width: fit-content;
   }
 }

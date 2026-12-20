@@ -1,6 +1,7 @@
 import { useId } from "react";
-import type { StatusFilter } from "./run";
 import { statusLabels } from "./run-display";
+import type { RunFiltersProps } from "./types/run-filters-props.interface";
+import type { StatusFilter } from "./types/status-filter.type";
 import styles from "./RunFilters.module.css";
 
 const filterOptions = [
@@ -10,13 +11,6 @@ const filterOptions = [
   ["succeeded", statusLabels.succeeded],
   ["failed", statusLabels.failed],
 ] as const satisfies ReadonlyArray<readonly [StatusFilter, string]>;
-
-interface RunFiltersProps {
-  query: string;
-  status: StatusFilter;
-  onQueryChange: (value: string) => void;
-  onStatusChange: (value: StatusFilter) => void;
-}
 
 export function RunFilters({
   query,
@@ -29,11 +23,11 @@ export function RunFilters({
   const radioName = useId();
 
   return (
-    <div className={styles.toolbar}>
-      <div className={styles.searchGroup}>
-        <label className={styles.label} htmlFor={searchId}>Search runs</label>
+    <div className={styles["run-filters"]}>
+      <div className={styles["run-filters__search-group"]}>
+        <label className={styles["run-filters__label"]} htmlFor={searchId}>Search runs</label>
         <input
-          className={styles.search}
+          className={styles["run-filters__search"]}
           id={searchId}
           type="search"
           placeholder="Search runs or repositories"
@@ -41,28 +35,29 @@ export function RunFilters({
           onChange={(event) => onQueryChange(event.currentTarget.value)}
         />
       </div>
-      <fieldset className={styles.statusGroup}>
-        <legend>Status</legend>
-        <div className={styles.options}>
+      <fieldset className={styles["run-filters__status-group"]}>
+        <legend className={styles["run-filters__label"]}>Status</legend>
+        <div className={styles["run-filters__options"]}>
           {filterOptions.map(([value, label]) => (
-            <label className={styles.option} key={value}>
+            <label className={styles["run-filters__option"]} key={value}>
               <input
+                className={styles["run-filters__radio"]}
                 type="radio"
                 name={radioName}
                 value={value}
                 checked={status === value}
                 onChange={() => onStatusChange(value)}
               />
-              <span>{label}</span>
+              <span className={styles["run-filters__option-text"]}>{label}</span>
             </label>
           ))}
         </div>
       </fieldset>
-      <div className={styles.statusSelect}>
-        <label className={styles.label} htmlFor={statusId}>Status</label>
+      <div className={styles["run-filters__status-select"]}>
+        <label className={styles["run-filters__label"]} htmlFor={statusId}>Status</label>
         <select
           id={statusId}
-          className={styles.select}
+          className={styles["run-filters__select"]}
           value={status}
           onChange={(event) => {
             const option = filterOptions.find(([value]) => value === event.currentTarget.value);
