@@ -20,4 +20,10 @@ test("the mobile disclosure closes when its search action is activated by keyboa
   await expect(nav).toBeHidden();
   await expect(page.getByRole("searchbox", { name: "Search runs" })).toBeFocused();
   expect(await page.locator("html").evaluate((root) => root.scrollWidth)).toBeLessThanOrEqual(360);
+
+  await menu.press("Enter");
+  await nav.getByRole("link", { name: "Runs", exact: true }).press("Enter");
+  await expect(nav).toBeHidden();
+  await expect(page).toHaveURL(/#run-history$/);
+  await expect(page.getByRole("region", { name: "Run history" })).toBeFocused();
 });
