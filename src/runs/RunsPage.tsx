@@ -5,9 +5,10 @@ import { RunDetails } from "./RunDetails";
 import { RunFilters } from "./RunFilters";
 import { RunList } from "./RunList";
 import { loadRuns } from "./mock-runs";
-import { filterRuns } from "./run";
+import { filterRuns, sortRuns } from "./run";
 import { statusLabels } from "./run-display";
 import type { RequestState } from "./types/request-state.type";
+import type { RunSort } from "./types/run-sort.type";
 import type { StatusFilter } from "./types/status-filter.type";
 import styles from "./RunsPage.module.css";
 
@@ -16,6 +17,7 @@ export function RunsPage() {
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("all");
+  const [sort, setSort] = useState<RunSort>("date-desc");
   const [selectedId, setSelectedId] = useState<string>();
   const [resultAnnouncement, setResultAnnouncement] = useState("");
   const mainRef = useRef<HTMLElement>(null);
@@ -41,7 +43,7 @@ export function RunsPage() {
     return () => { active = false; };
   }, [attempt, simulateError]);
 
-  const visibleRuns = request.kind === "ready" ? filterRuns(request.runs, query, status) : [];
+  const visibleRuns = request.kind === "ready" ? sortRuns(filterRuns(request.runs, query, status), sort) : [];
   const selectedRun = request.kind === "ready" ? request.runs.find((run) => run.id === selectedId) : undefined;
   const count = visibleRuns.length;
   const countText = request.kind === "ready" ? `${count} of ${request.runs.length} runs` : "";
@@ -89,9 +91,11 @@ export function RunsPage() {
         <RunFilters
           query={query}
           status={status}
+          sort={sort}
           searchInputRef={searchInputRef}
           onQueryChange={setQuery}
           onStatusChange={setStatus}
+          onSortChange={setSort}
         />
         <p role="status" className={styles["runs-page__announcement"]}>
           {request.kind === "loading" ? "Loading agent runs." : request.kind === "ready" ? resultAnnouncement : ""}

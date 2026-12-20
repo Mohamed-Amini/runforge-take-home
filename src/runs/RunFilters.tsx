@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { statusLabels } from "./run-display";
 import type { RunFiltersProps } from "./types/run-filters-props.interface";
+import type { RunSort } from "./types/run-sort.type";
 import type { StatusFilter } from "./types/status-filter.type";
 import styles from "./RunFilters.module.css";
 
@@ -12,16 +13,26 @@ const filterOptions = [
   ["failed", statusLabels.failed],
 ] as const satisfies ReadonlyArray<readonly [StatusFilter, string]>;
 
+const sortOptions = [
+  ["date-desc", "Newest first"],
+  ["date-asc", "Oldest first"],
+  ["duration-desc", "Longest duration"],
+  ["duration-asc", "Shortest duration"],
+] as const satisfies ReadonlyArray<readonly [RunSort, string]>;
+
 export function RunFilters({
   query,
   status,
+  sort,
   searchInputRef,
   onQueryChange,
   onStatusChange,
+  onSortChange,
 }: RunFiltersProps) {
   const searchId = useId();
   const statusId = useId();
   const radioName = useId();
+  const sortId = useId();
 
   return (
     <div className={styles["run-filters"]}>
@@ -69,6 +80,20 @@ export function RunFilters({
           {filterOptions.map(([value, label]) => (
             <option value={value} key={value}>{value === "all" ? "All statuses" : label}</option>
           ))}
+        </select>
+      </div>
+      <div className={styles["run-filters__sort-group"]}>
+        <label className={styles["run-filters__label"]} htmlFor={sortId}>Sort by</label>
+        <select
+          id={sortId}
+          className={styles["run-filters__select"]}
+          value={sort}
+          onChange={(event) => {
+            const option = sortOptions.find(([value]) => value === event.currentTarget.value);
+            if (option) onSortChange(option[0]);
+          }}
+        >
+          {sortOptions.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
         </select>
       </div>
     </div>
