@@ -5,6 +5,7 @@ import { RunList } from "./RunList";
 import { loadRuns } from "./mock-runs";
 import { filterRuns } from "./run";
 import type { Run, StatusFilter } from "./run";
+import styles from "./RunsPage.module.css";
 
 type RequestState =
   | { kind: "loading" }
@@ -42,9 +43,14 @@ export function RunsPage() {
   const count = visibleRuns.length;
 
   return (
-    <>
-      <header>Runforge</header>
-      <main>
+    <div className={styles.shell} data-details={Boolean(selectedRun)}>
+      <header className={styles.bar}>
+        <div className={styles.barInner}>
+          <span className={styles.mark} aria-hidden="true">⌁</span>
+          Runforge
+        </div>
+      </header>
+      <main className={styles.main}>
         <h1>Runs</h1>
         <RunFilters
           query={query}
@@ -52,11 +58,11 @@ export function RunsPage() {
           onQueryChange={setQuery}
           onStatusChange={setStatus}
         />
-        {request.kind === "loading" && <p role="status">Loading runs…</p>}
+        {request.kind === "loading" && <p role="status" className={styles.state}>Loading runs…</p>}
         {request.kind === "error" && (
-          <div>
+          <div className={styles.state}>
             <p role="alert">Couldn’t load runs.</p>
-            <button type="button" onClick={() => {
+            <button type="button" className={styles.action} onClick={() => {
               setRequest({ kind: "loading" });
               setAttempt((previous) => previous + 1);
             }}>
@@ -66,11 +72,11 @@ export function RunsPage() {
         )}
         {request.kind === "ready" && (
           <>
-            <p role="status">{count} of {request.runs.length} runs</p>
+            <p role="status" className={styles.count}>{count} of {request.runs.length} runs</p>
             {count > 0 ? <RunList runs={visibleRuns} onOpenRun={setSelectedId} /> : (
-              <div>
+              <div className={styles.state}>
                 <p>No runs match your search and filters.</p>
-                <button type="button" onClick={() => {
+                <button type="button" className={styles.action} onClick={() => {
                   setQuery("");
                   setStatus("all");
                 }}>
@@ -82,6 +88,6 @@ export function RunsPage() {
         )}
       </main>
       {selectedRun && <RunDetails run={selectedRun} onClose={() => setSelectedId(undefined)} />}
-    </>
+    </div>
   );
 }

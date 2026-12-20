@@ -1,0 +1,104 @@
+.bar {
+  border-block-end: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.barInner,
+.main {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+}
+
+.barInner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.75rem;
+  min-width: 0;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.35rem;
+  background: var(--navy);
+  color: #fff;
+  font: 700 0.9rem/1 "Cascadia Mono", Consolas, monospace;
+}
+
+.main {
+  padding-block: 2.4rem 3rem;
+}
+
+.main h1 {
+  margin: 0 0 1.3rem;
+  font-size: clamp(2rem, 4vw, 2.55rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+.count {
+  min-height: 1.4rem;
+  margin: 1rem 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.state {
+  display: grid;
+  min-height: 11rem;
+  margin-block: 1.15rem;
+  padding: 1.4rem;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  text-align: center;
+}
+
+.state p {
+  margin: 0;
+}
+
+.action {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--navy);
+  border-radius: 0.45rem;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.action:hover {
+  background: #28415f;
+}
+
+@media (min-width: 79rem) {
+  .shell[data-details="true"] {
+    padding-inline-end: 30rem;
+  }
+}
+
+@media (max-width: 45rem) {
+  .barInner,
+  .main {
+    width: calc(100% - 2rem);
+  }
+
+  .barInner {
+    min-height: 3.2rem;
+  }
+
+  .main {
+    padding-block: 1.5rem 2rem;
+  }
+}
