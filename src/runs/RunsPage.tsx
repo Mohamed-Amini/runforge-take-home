@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { RunDetails } from "./RunDetails";
 import { RunFilters } from "./RunFilters";
 import { RunList } from "./RunList";
 import { loadRuns } from "./mock-runs";
@@ -15,6 +16,7 @@ export function RunsPage() {
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("all");
+  const [selectedId, setSelectedId] = useState<string>();
   const simulateError =
     import.meta.env.DEV && new URLSearchParams(location.search).get("simulate") === "error";
 
@@ -36,6 +38,7 @@ export function RunsPage() {
   }, [attempt, simulateError]);
 
   const visibleRuns = request.kind === "ready" ? filterRuns(request.runs, query, status) : [];
+  const selectedRun = request.kind === "ready" ? request.runs.find((run) => run.id === selectedId) : undefined;
   const count = visibleRuns.length;
 
   return (
@@ -64,7 +67,7 @@ export function RunsPage() {
         {request.kind === "ready" && (
           <>
             <p role="status">{count} of {request.runs.length} runs</p>
-            {count > 0 ? <RunList runs={visibleRuns} /> : (
+            {count > 0 ? <RunList runs={visibleRuns} onOpenRun={setSelectedId} /> : (
               <div>
                 <p>No runs match your search and filters.</p>
                 <button type="button" onClick={() => {
@@ -78,6 +81,7 @@ export function RunsPage() {
           </>
         )}
       </main>
+      {selectedRun && <RunDetails run={selectedRun} onClose={() => setSelectedId(undefined)} />}
     </>
   );
 }
