@@ -1,4 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function expectDetailsHistoryCleared(page: Page) {
+  await expect.poll(() => page.evaluate(() => window.history.state?.runDetailsId ?? null)).toBeNull();
+}
 
 test("restores shared filters on reload and follows browser history", async ({ page }) => {
   await page.goto("/?view=table&q=checkout-web&status=failed#run-history");
@@ -66,6 +70,7 @@ test("browser Back closes details while preserving filters and focus", async ({ 
   await expect(search).toHaveValue("checkout-web");
   await expect(failed).toBeChecked();
   await expect(opener).toBeFocused();
+  await expectDetailsHistoryCleared(page);
 });
 
 test("Escape and Close remove only the details entry and preserve filter history", async ({ page }) => {
@@ -84,6 +89,7 @@ test("Escape and Close remove only the details entry and preserve filter history
   await expect(details).toBeHidden();
   await expect(opener).toBeFocused();
   await expect(succeeded).toBeChecked();
+  await expectDetailsHistoryCleared(page);
 
   await page.goBack();
   await expect(failed).toBeChecked();
@@ -96,6 +102,7 @@ test("Escape and Close remove only the details entry and preserve filter history
   await expect(details).toBeHidden();
   await expect(opener).toBeFocused();
   await expect(succeeded).toBeChecked();
+  await expectDetailsHistoryCleared(page);
 
   await page.goBack();
   await expect(failed).toBeChecked();

@@ -1,4 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function expectDetailsHistoryCleared(page: Page) {
+  await expect.poll(() => page.evaluate(() => window.history.state?.runDetailsId ?? null)).toBeNull();
+}
 
 test("filters runs by status", async ({ page }) => {
   await page.goto("/");
@@ -57,6 +61,7 @@ test("opens logs and result and returns to the same filtered list by keyboard", 
   await expect(opener).toBeFocused();
   await expect(search).toHaveValue("checkout-web");
   await expect(page.getByRole("radio", { name: "Failed" })).toBeChecked();
+  await expectDetailsHistoryCleared(page);
 
   await page.getByRole("radio", { name: "All", exact: true }).press("Space");
   await search.clear();
@@ -91,6 +96,7 @@ test("returns dialog focus to the visible run opener across the layout breakpoin
   await page.keyboard.press("Escape");
   await expect(details).toBeHidden();
   await expect(cardOpener).toBeFocused();
+  await expectDetailsHistoryCleared(page);
 
   await cardOpener.press("Enter");
   await expect(details).toBeVisible();
@@ -98,6 +104,7 @@ test("returns dialog focus to the visible run opener across the layout breakpoin
   await details.getByRole("button", { name: "Close", exact: true }).click();
   await expect(details).toBeHidden();
   await expect(tableOpener).toBeFocused();
+  await expectDetailsHistoryCleared(page);
 });
 
 test("keeps the 360 px layout within the viewport, including long repositories and logs", async ({ page }) => {
@@ -121,6 +128,7 @@ test("keeps the 360 px layout within the viewport, including long repositories a
   await details.getByRole("button", { name: "Close", exact: true }).click();
   await expect(details).toBeHidden();
   await expect(opener).toBeFocused();
+  await expectDetailsHistoryCleared(page);
 
   await page.getByRole("combobox", { name: "Status" }).selectOption("queued");
   await expect(page.getByText("1 of 6 runs", { exact: true })).toBeVisible();
