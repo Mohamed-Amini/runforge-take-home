@@ -2,6 +2,8 @@
 
 Runforge is a local dashboard for reviewing agent runs. It uses React, TypeScript, Vite, and BEM-named CSS Modules. A front-end mock service returns six runs after about 350 ms in four states: Queued, Running, Succeeded, and Failed. No credentials or backend setup are required.
 
+[Open the live demo](https://mohamed-amini.github.io/runforge-take-home/)
+
 ## Run locally
 
 Start in the extracted project directory with Bun 1.3.14 and Node.js 24.
